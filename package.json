@@ -1,0 +1,26 @@
+{
+  "name": "live-brain-chat-python",
+  "version": "1.0.0",
+  "description": "Live Brain Chat - Chat em tempo real com Flask + SocketIO",
+  "scripts": {
+    "setup": "cross-env-shell \"python -m venv venv && venv\\Scripts\\pip install -r requirements.txt || venv/bin/pip install -r requirements.txt\"",
+    "start": "python src/app/main.py",
+    "clean": "rimraf __pycache__ src/__pycache__ src/app/__pycache__"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Domisnnet/Live-Brain-Chat-Python.git"
+  },
+  "keywords": [
+    "chat",
+    "flask",
+    "socketio",
+    "real-time",
+    "python",
+    "websocket",
+    "domisdev"
+  ],
+  "author": "DomisDev",
+  "license": "MIT",
+  "devDependencies": { "cross-env": "^7.0.3", "rimraf": "^5.0.5" }
+}
