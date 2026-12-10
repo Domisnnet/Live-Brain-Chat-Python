@@ -1,3 +1,5 @@
+import eventlet
+eventlet.monkey_patch()
 import os
 from datetime import datetime
 from pathlib import Path
@@ -5,7 +7,7 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit
 
-SRC_DIR = Path(__file__).resolve().parents[1]  # src/
+SRC_DIR = Path(__file__).resolve().parents[1]
 ROOT_DIR = SRC_DIR.parent
 TEMPLATES_DIR = SRC_DIR / "templates"
 STATIC_DIR = SRC_DIR / "static"
@@ -17,7 +19,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 app = Flask(__name__, template_folder=str(TEMPLATES_DIR), static_folder=str(STATIC_DIR))
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-only-change-me")
-socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="eventlet")
 usuarios_online = {}
 
 def agora(): return datetime.now().strftime("%H:%M")
@@ -28,9 +30,6 @@ def home(): return render_template("index.html")
 @app.route("/health")
 def health(): return {"status": "ok", "online": len(usuarios_online)}
 
-@app.route("/favicon.ico")
-def favicon(): return app.send_static_file("favicon.ico")
-
 @socketio.on("connect")
 def handle_connect(): print(f"✅ Conectado: {request.sid}")
 
@@ -39,7 +38,7 @@ def handle_disconnect():
   nome = usuarios_online.pop(request.sid, None)
   if nome:
     emit(
-      "message", {"autor": "Sistema", "conteudo": f"{nome} saiu do chat.", 
+      "message", {"autor": "Sistema", "conteudo": f"{nome} saiu do chat.",
       "hora": agora(), "tipo": "system"}, broadcast=True
     )
     emit("online_count", {"total": len(usuarios_online)}, broadcast=True)
@@ -51,7 +50,7 @@ def handle_join(data):
   if not nome: return
   usuarios_online[request.sid] = nome
   emit(
-    "message", {"autor": "Sistema", "conteudo": f"{nome} entrou no chat.", 
+    "message", {"autor": "Sistema", "conteudo": f"{nome} entrou no chat.",
     "hora": agora(), "tipo": "system"}, broadcast=True
   )
   emit("online_count", {"total": len(usuarios_online)}, broadcast=True)
@@ -62,7 +61,7 @@ def handle_message(data):
   conteudo = str(data.get("conteudo", "")).strip()
   if not nome or not conteudo: return
   emit(
-    "message", {"autor": nome, "conteudo": conteudo[:1000], 
+    "message", {"autor": nome, "conteudo": conteudo[:1000],
     "hora": agora(), "tipo": "user"}, broadcast=True
   )
 
@@ -74,6 +73,7 @@ def handle_typing(data):
 if __name__ == "__main__":
   port = int(os.environ.get("PORT", 5000))
   socketio.run(
-    app, host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG", 
+    app, host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG",
     "False").lower() == "true", allow_unsafe_werkzeug=True
   )
+  
