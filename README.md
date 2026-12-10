@@ -150,7 +150,7 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 <details>
 <summary><strong>Posso usar este projeto como base? ❓</strong></summary>
 <p>
-  🤝<strong>Resposta:</strong> Com certeza! O projeto é <code>Open Source</code> sob <code>Licença 【entity-MIT¦canonical_name=MIT】</code>. Sinta-se livre para clonar, estudar e adaptar. Só não se esqueça de dar os devidos Créditos ao Autor Original do projeto.
+  🤝<strong>Resposta:</strong> Com certeza! O projeto é <code>Open Source</code> sob <code>Licença MIT</code>. Sinta-se livre para clonar, estudar e adaptar. Só não se esqueça de dar os devidos Créditos ao Autor Original do Projeto.
 </p>
 </details>
 
@@ -179,7 +179,7 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 <h2 id="licenca">11. 📄 Licença</h2>
 
-Este projeto está licenciado sob a  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
+Este projeto está Licenciado sob a  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
 
 
 ---
