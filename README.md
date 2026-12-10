@@ -1,17 +1,25 @@
 # Live Brain Chat
 
-Chat em tempo real com Flask + SocketIO. Projeto de verdade, sem mock.
+Chat em tempo real - Flask + SocketIO. Projeto de verdade, sem mock.
+
+## Estrutura padrao
+
+```
+src/app/app.py
+src/static/css|js|images|favicon.ico
+src/templates/index.html
+src/assets/ # so fonte/backup
+```
 
 ## Como rodar
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env
-python app.py
+copy .env.example .env
+python src/app/app.py
 ```
 
-Abra http://localhost:5000 em 2 abas / 2 navegadores, entre com nomes diferentes e converse. Mensagem enviada em uma aba aparece na outra em tempo real.
-
-Coloque sua logo em `static/images/logo.png`.
+Abra http://localhost:5000 em 2 abas com nomes diferentes e converse.
+Coloque sua logo em `src/static/images/logo.png` e seu favicon em `src/static/favicon.ico`.

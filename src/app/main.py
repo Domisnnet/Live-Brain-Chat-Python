@@ -5,14 +5,10 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit
 
-APP_DIR = Path(__file__).resolve().parent
-SRC_DIR = APP_DIR.parent
+SRC_DIR = Path(__file__).resolve().parents[1]  # src/
 ROOT_DIR = SRC_DIR.parent
-
 TEMPLATES_DIR = SRC_DIR / "templates"
-STATIC_DIR = APP_DIR / "static"
-if not STATIC_DIR.exists(): STATIC_DIR = SRC_DIR / "static"
-if not TEMPLATES_DIR.exists(): TEMPLATES_DIR = ROOT_DIR / "templates"
+STATIC_DIR = SRC_DIR / "static"
 
 print(f"[Live Brain Chat] templates: {TEMPLATES_DIR} exists={TEMPLATES_DIR.exists()}")
 print(f"[Live Brain Chat] static: {STATIC_DIR} exists={STATIC_DIR.exists()}")
@@ -31,6 +27,9 @@ def home(): return render_template("index.html")
 
 @app.route("/health")
 def health(): return {"status": "ok", "online": len(usuarios_online)}
+
+@app.route("/favicon.ico")
+def favicon(): return app.send_static_file("favicon.ico")
 
 @socketio.on("connect")
 def handle_connect(): print(f"✅ Conectado: {request.sid}")
@@ -62,8 +61,10 @@ def handle_message(data):
   nome = usuarios_online.get(request.sid, "").strip()
   conteudo = str(data.get("conteudo", "")).strip()
   if not nome or not conteudo: return
-  conteudo = conteudo[:1000]
-  emit("message", {"autor": nome, "conteudo": conteudo, "hora": agora(), "tipo": "user"}, broadcast=True)
+  emit(
+    "message", {"autor": nome, "conteudo": conteudo[:1000], 
+    "hora": agora(), "tipo": "user"}, broadcast=True
+  )
 
 @socketio.on("typing")
 def handle_typing(data):
@@ -73,7 +74,6 @@ def handle_typing(data):
 if __name__ == "__main__":
   port = int(os.environ.get("PORT", 5000))
   socketio.run(
-    app, host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG", "False")
-    .lower() == "true",allow_unsafe_werkzeug=True
+    app, host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG", 
+    "False").lower() == "true", allow_unsafe_werkzeug=True
   )
-    
