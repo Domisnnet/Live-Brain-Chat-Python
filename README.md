@@ -14,7 +14,7 @@
 ![Imagem Chat](src/assets/images/live-brain.png)
 
 
-> Bem-vindo ao Repositório Oficial do **Live Brain Chat**! Um Chat em tempo real construído com `Python 3` + `Flask` + `SocketIO`, com interface moderna em ` Dark Theme` , Avatares dinâmicos e diferenciação de mensagens próprias e de outros Usuários. Ideal para aprender `WebSockets` na prática.
+> Bem-vindo ao Repositório Oficial do **Live Brain Chat**! Um Chat em tempo real construído com `Python 3` + `Flask` + `SocketIO`, com interface moderna em `Dark Theme` , Avatares dinâmicos e diferenciação de mensagens próprias e de outros Usuários. Ideal para aprender `WebSockets` na prática.
 
 
 ---
@@ -61,7 +61,7 @@
 
 | Funcionalidade | Descrição |
 | :------------- | :-------- |
-| 💬 **Chat em Tempo Real** | Mensagens instantâneas via WebSocket - SocketIO |
+| 💬 **Chat em Tempo Real** | Mensagens instantâneas via `WebSocket` - `SocketIO` |
 | 👤 **Avatar Dinâmico** | Inicial do nome do usuário gerada automaticamente |
 | 🎨 **Dark Theme Premium** | Interface escura com gradiente azul→verde |
 | ⏱ **Timestamp** | Horário de envio exibido em cada mensagem |
@@ -75,7 +75,7 @@
 
 <h3> ⚡ WebSocket com Broadcast:</h3>
 
-> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via: &nbsp;`send(mensagem, broadcast=True)`. Isso permite que múltiplos usuários conversem simultaneamente sem polling.
+> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via: &nbsp;`send(mensagem, broadcast=True)`. Isso permite que múltiplos usuários conversem simultaneamente sem Polling.
 
 <h3> 🔐 Segurança com .env:</h3>
 
@@ -100,8 +100,8 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 | **01** | Usuário entra e escolhe um nome |
 | **02** | `SocketIO` abre uma conexão persistente |
 | **03** | Usuário envia → servidor recebe evento `message` |
-| **04** | Servidor faz `send(mensagem, broadcast=True)` |
-| **05** | Todos os conectados recebem na hora, sem refresh |
+| **04** | Servidor faz → `send(mensagem, broadcast=True)` |
+| **05** | Todos os conectados recebem na hora, sem Refresh |
 
 > Sem Polling. Sem Refresh. Sem Banco. É conexão Aberta + `Broadcast.`
 
