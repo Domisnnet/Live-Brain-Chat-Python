@@ -35,10 +35,10 @@
 
 | Camada | Tecnologias | Descrição |
 | :----- | :---------- | :-------- |
-| **Linguagem** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | Backend do chat com Flask |
+| **Linguagem** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | `Backend` do Chat com `Flask` |
 | **WebSockets** | ![SocketIO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socket.io&logoColor=white) | Comunicação em tempo real |
 | **Frontend** | ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&labelColor=2d333b&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&labelColor=2d333b&logo=javascript&logoColor=black) | Interface do chat |
-| **Hosting** | ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black) | Deploy da aplicação |
+| **Hosting** | ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black) | `Deploy` da Aplicação |
 
 
 ---
@@ -63,10 +63,10 @@
 | :------------- | :-------- |
 | 💬 **Chat em Tempo Real** | Mensagens instantâneas via `WebSocket` - `SocketIO` |
 | 👤 **Avatar Dinâmico** | Inicial do nome do usuário gerada automaticamente |
-| 🎨 **Dark Theme Premium** | Interface escura com gradiente azul→verde |
+| 🎨 **Dark Theme Premium** | Interface escura com gradiente azul → verde |
 | ⏱ **Timestamp** | Horário de envio exibido em cada mensagem |
 | 🟢 **Status Online** | Indicador pulsante de conexão ativa |
-| 📱 **Responsivo** | Layout adaptado para celular, tablet e desktop |
+| 📱 **Responsivo** | `Layout` Adaptado para → Celular, Tablet e Desktop |
 
 
 ---
@@ -75,7 +75,7 @@
 
 <h3> ⚡ WebSocket com Broadcast:</h3>
 
-> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via: &nbsp;`send(mensagem, broadcast=True)`. Isso permite que múltiplos usuários conversem simultaneamente sem Polling.
+> O Servidor `Flask` escuta o evento `message` e reenvia para todos os clientes conectados via: &nbsp;`send(mensagem, broadcast=True)`. Isso permite que múltiplos usuários conversem simultaneamente sem Polling.
 
 <h3> 🔐 Segurança com .env:</h3>
 
@@ -101,7 +101,7 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 | **02** | `SocketIO` abre uma conexão persistente |
 | **03** | Usuário envia → servidor recebe evento `message` |
 | **04** | Servidor faz → `send(mensagem, broadcast=True)` |
-| **05** | Todos os conectados recebem na hora, sem Refresh |
+| **05** | Todos os conectados recebem na hora , sem Refresh |
 
 > Sem Polling. Sem Refresh. Sem Banco. É conexão Aberta + `Broadcast.`
 
@@ -185,9 +185,9 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 
 | Atribuição     | Responsável / Recurso |	Descrição                                             |
 | :------------: | :-------------------- | :----------------------------------------------------- |
-| **Python Dev** |	**DomisDev**         | Backend Flask, frontend, integração SocketIO e deploy. |
+| **Python Dev** |	**DomisDev**         | Backend: `Flask` , `Frontend`, integração `SocketIO` e `Deploy.`                                                                                         |
 | **WebSockets** | **SocketIO**          | Comunicação bidirecional em tempo real.                |
-| **Hosting**    | **Render**            | Hospedagem da aplicação Flask.                         |
+| **Hosting**    | **Render**            | Hospedagem da aplicação `Flask.`                       |
 
 
 ---
