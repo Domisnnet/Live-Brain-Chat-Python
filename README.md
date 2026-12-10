@@ -14,18 +14,20 @@
 ![Imagem Chat](src/assets/images/live-brain.png)
 
 
-> Bem-vindo ao repositório Oficial do **Live Brain Chat**! Um chat em tempo real construído com `Python` + `Flask` + `SocketIO`, com interface moderna em dark theme, avatares dinâmicos e diferenciação de mensagens próprias e de outros usuários. Ideal para aprender WebSockets na prática.
+> Bem-vindo ao Repositório Oficial do **Live Brain Chat**! Um Chat em tempo real construído com `Python 3` + `Flask` + `SocketIO`, com interface moderna em ` Dark Theme` , Avatares dinâmicos e diferenciação de mensagens próprias e de outros Usuários. Ideal para aprender `WebSockets` na prática.
+
 
 ---
 
-## 📚 Tabela de Conteúdo
+<h2>📚 Tabela de Conteúdo:</h2>
 
 | 💻 O Projeto | 🛠 Técnico | 🤝 Comunidade |
 | :-----------: | :-------: | :------------: |
 | [![1. Sobre](https://img.shields.io/badge/1%20-%20Sobre-4CAF50)](#sobre-o-projeto) | [![5. Destaques](https://img.shields.io/badge/5%20-%20Destaques-607D8B)](#destaques-tecnicos) | [![9. Código](https://img.shields.io/badge/9%20-%20Código-795548)](#codigo-fonte) |
-| [![2. Techs](https://img.shields.io/badge/2%20-%20Techs-2196F3)](#tecnologias-utilizadas) | [![6. Instalação](https://img.shields.io/badge/6%20-%20Instalação-009688)](#instalacao) | [![10. Créditos](https://img.shields.io/badge/10%20-%20Créditos-607D8B)](#creditos) |
+| [![2. Techs](https://img.shields.io/badge/2%20-%20Techs-2196F3)](#tecnologias-utilizadas) | [![6. Como Funciona](https://img.shields.io/badge/6%20-%20Como%20Funciona-009688)](#como-funciona) | [![10. Créditos](https://img.shields.io/badge/10%20-%20Créditos-607D8B)](#creditos) |
 | [![3. Acessar](https://img.shields.io/badge/3%20-%20Acessar-FF9800)](#como-acessar) | [![7. Contribuir](https://img.shields.io/badge/7%20-%20Contribuir-3F51B5)](#como-contribuir) | [![11. Licença](https://img.shields.io/badge/11%20-%20Licença-E91E63)](#licenca) |
 | [![4. Funcionalidades](https://img.shields.io/badge/4%20-%20Funcionalidades-9C27B0)](#funcionalidades) | [![8. FAQ](https://img.shields.io/badge/8%20-%20FAQ-FFC107)](#faq) | [![12. Perfil](https://img.shields.io/badge/12%20-%20Perfil-212121)](#perfil-do-github) |
+
 
 ---
 
@@ -37,6 +39,7 @@
 | **WebSockets** | ![SocketIO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socket.io&logoColor=white) | Comunicação em tempo real |
 | **Frontend** | ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&labelColor=2d333b&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&labelColor=2d333b&logo=javascript&logoColor=black) | Interface do chat |
 | **Hosting** | ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black) | Deploy da aplicação |
+
 
 ---
 
@@ -54,6 +57,8 @@
 
 <h2 id="funcionalidades">4. 🧩 Funcionalidades Principais:</h2>
 
+<h3>As principais Funcionalidades desse Projeto:</h3>
+
 | Funcionalidade | Descrição |
 | :------------- | :-------- |
 | 💬 **Chat em Tempo Real** | Mensagens instantâneas via WebSocket - SocketIO |
@@ -70,15 +75,15 @@
 
 <h3> ⚡ WebSocket com Broadcast:</h3>
 
-> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via `send - mensagem, broadcast=True`. Isso permite que múltiplos usuários conversem simultaneamente sem polling.
+> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via: &nbsp;`send(mensagem, broadcast=True)`. Isso permite que múltiplos usuários conversem simultaneamente sem polling.
 
 <h3> 🔐 Segurança com .env:</h3>
 
-> A `SECRET_KEY` é lida de variável de ambiente `python-dotenv`, jamais hardcoded. O `.gitignore` bloqueia o `.env` de ir para o repositório.
+> A `SECRET_KEY` é lida da Variável de Ambiente. Em Produção, é gerada no `Render`. Localmente, existe apenas um `fallback` de Desenvolvimento. O `.gitignore` bloqueia o `.env` de ir para o Repositório.
 
 <h3> 🚀 Deploy no Render com Eventlet:</h3>
 
-> O deploy usa `gunicorn` com `eventlet` (necessário para SocketIO em produção) e Python travado em 3.11.0 via variável de ambiente.
+> O deploy usa `gunicorn` com `eventlet` &nbsp;- Necessário para `SocketIO` em produção e `Python` travado em `3.11.0` via Variável de Ambiente.
 
 ```bash
 gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
@@ -86,39 +91,44 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 
 ---
 
-<h2 id="instalacao">6. 🚀 Instalação e Configuração Local:</h2>
+<h2 id="como-funciona">6. ⚡ Como Funciona por Dentro:</h2>
 
-<h4>Clonar o Repositório:</h4>
+<h3>Fluxo de uma mensagem em tempo real:</h3>
 
-```bash
-git clone https://github.com/Domisnnet/Live-Brain-Chat-Python.git
-```
+| Passo | O que acontece |
+| :----: | :------------- |
+| **01** | Usuário entra e escolhe um nome |
+| **02** | `SocketIO` abre uma conexão persistente |
+| **03** | Usuário envia → servidor recebe evento `message` |
+| **04** | Servidor faz `send(mensagem, broadcast=True)` |
+| **05** | Todos os conectados recebem na hora, sem refresh |
 
-<h4>Acessar a Pasta:</h4>
+> Sem polling. Sem refresh. Sem banco. É conexão aberta + broadcast.
 
-```bash
-cd Live-Brain-Chat-Python
-```
+<h3>Por que `eventlet` e não `threading`?</h3>
+
+> O `Flask-SocketIO` precisa de um servidor assíncrono em produção. O `eventlet` permite várias Conexões persistentes com 1 único **Worker** , sem travar uma esperando a outra. Com &nbsp;`threading`, o &nbsp;`WebSocket`  &nbsp; perde o tempo real no &nbsp;`Render.`
+
 
 ---
 
 <h2 id="como-contribuir">7. 🤝 Como Contribuir:</h2>
 
-> Deseja melhorar o design ou adicionar novas métricas? Siga o Fluxo Oficial:
+> Deseja melhorar o design ou adicionar um novo recurso ❓. Siga o Fluxo Oficial:
 
 | Fase   | Ação     | Link / Comando |
 | :----: | :------- | :------------- |
 | **01** | **Fork** | [![Fork](https://img.shields.io/badge/-Fazer%20Fork-blue?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/fork) |
-| **02** | **Branch** | `git checkout -b feature/NovoGrafico`           |
-| **03** | **Commit** | `git commit -m 'feat: add gráfico de estrelas'` |
-| **04** | **Push** | `git push origin feature/NovoGrafico`             |
+| **02** | **Branch** | `git checkout -b feature/novo-recurso-chat` |
+| **03** | **Commit** | `git commit -m 'feat: add indicador de digitando'` |
+| **04** | **Push** | `git push origin feature/novo-recurso-chat` |
 | **05** | **PR** | [![Abrir PR](https://img.shields.io/badge/-Abrir%20PR-green?style=flat-square&logo=git)](https://github.com/Domisnnet/Live-Brain-Chat-Python/compare) |
 
 <h3>🐛 Encontrou um problema ❓</h3>
 
 > Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
-[![Issues Abertas](https://img.shields.io/github/issues/Domisnnet/Github-Stats-Gnr-Python?style=flat-square&color=red&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues)
+[![Issues Abertas](https://img.shields.io/github/issues/Domisnnet/Live-Brain-Chat-Python?style=flat-square&color=red&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues)
 [![Report Bug](https://img.shields.io/badge/Reportar-Erro-critical?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues/new)
 
 
@@ -136,14 +146,14 @@ cd Live-Brain-Chat-Python
 <details>
 <summary><strong>Como funciona o WebSocket? ❓</strong></summary>
 <p>
-  🔌<strong>Resposta:</strong> O SocketIO mantém uma conexão persistente entre cliente e servidor. Quando um usuário envia mensagem, o servidor reenvia para todos os outros conectados em tempo real - Broadcast.
+  🔌<strong>Resposta:</strong> O <code>SocketIO</code> mantém uma conexão persistente entre Cliente e Servidor. Quando um usuário envia mensagem, o Servidor reenvia para todos os outros conectados em tempo real - Broadcast.
 </p>
 </details>
 
 <details>
-<summary><strong>As mensagens ficam salvas? ❓</strong></summary>
+<summary><strong>As mensagens ficam Salvas? ❓</strong></summary>
 <p>
-  💾<strong>Resposta:</strong> Não. O chat é em memória, sem banco de dados. As mensagens existem só enquanto os usuários estão conectados. Se o servidor reiniciar ou o Render dormir, o histórico é limpo.
+  💾<strong>Resposta:</strong>Não ❌. Nada é salvo ⭕. A mensagem é entregue só pra quem está Online naquele momento. Quem entrar depois não vê o Histórico. Se o servidor Reiniciar, tudo é Limpo.
 </p>
 </details>
 
@@ -159,6 +169,8 @@ cd Live-Brain-Chat-Python
 
 <h2 id="codigo-fonte">9. 💻 Código Fonte:</h2>
 
+<h3>Conheça a Estrutura e Organização desse Projeto:</h3>
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![SocketIO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io&logoColor=white)
@@ -168,6 +180,8 @@ cd Live-Brain-Chat-Python
 ---
 
 <h2 id="creditos">10. 📝 Créditos & Reconhecimentos:</h2>
+
+<h3>Créditos aos Envolvidos no Projeto:</h3>
 
 | Atribuição     | Responsável / Recurso |	Descrição                                             |
 | :------------: | :-------------------- | :----------------------------------------------------- |
@@ -180,14 +194,14 @@ cd Live-Brain-Chat-Python
 
 <h2 id="licenca">11. 📄 Licença:</h2>
 
-Este projeto está Licenciado sob a  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
+Este Projeto está Licenciado sob a:  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
 
 
 ---
 
 <h2 id="perfil-do-github">12. 👨‍💻 Perfil do GitHub:</h2>
 
-<h4>Para conhecer os meus projetos acesse meu Repositório no GitHub:</h4>
+<h4>Para conhecer os meus Projetos acesse o <code>Perfil Oficial</code> no <code>GitHub:</code></h4>
 
 <a href="https://github.com/Domisnnet"> 
   <img src="src/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub"> 
