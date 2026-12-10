@@ -88,92 +88,72 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 
 <h2 id="instalacao">6. 🚀 Instalação e Configuração Local</h2><h4> Clonar o Repositório:</h4>
 
+<h4>Clonar o Repositório:</h4>
+
 ```bash
-git clone https://github.com/Domisnnet/Live-Brain-Chat-Python.git
+git clone https://github.com/Domisnnet/Live-Brain-Chat-Python.git(https://github.com/Domisnnet/Live-Brain-Chat-Python.git)
 ```
 
-<h4>Acessar a pasta:</h4>
+<h4>Acessar a Pasta:</h4>
 
 ```bash
 cd Live-Brain-Chat-Python
 ```
 
-<h4>Criar e ativar o ambiente virtual:</h4>
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-<h4>Instalar as dependências:</h4>
-
-```bash
-pip install -r requirements.txt
-```
-
-<h4>Criar arquivo `.env` com a chave:</h4>
-
-```bash
-SECRET_KEY=troque-isso-em-producao
-FLASK_DEBUG=False
-PORT=5000
-```
-
-<h4>Rodar a aplicação:</h4>
-
-```bash
-python src/app/main.py
-```
-
-<h4>Acesse em:</h4> 
-
-```bash 
-http://localhost:5000
-```
+---
 
 <h2 id="como-contribuir">7. 🤝 Como Contribuir</h2>
 
 Deseja melhorar o design ou adicionar novas métricas? Siga o fluxo oficial:
 
 | Fase | Ação | Link / Comando |
-| :---: | :--- | :--- |
+| :--: | :--- | :---           |
 | **01** | **Fork** | [![Fork](https://img.shields.io/badge/-Fazer%20Fork-blue?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/fork) |
-| **02** | **Branch** | `git checkout -b feature/NovoGrafico` |
+| **02** | **Branch** | `git checkout -b feature/NovoGrafico`           |
 | **03** | **Commit** | `git commit -m 'feat: add gráfico de estrelas'` |
-| **04** | **Push** | `git push origin feature/NovoGrafico` |
-| **05** | **PR** | [![Abrir PR](https://img.shields.io/badge/-Abrir%20PR-green?style=flat-square&logo=git)](https://github.com/Domisnnet/Live-Brain-Chat-Python/compare)
+| **04** | **Push** | `git push origin feature/NovoGrafico`             |
+| **05** | **PR** | [![Abrir PR](https://img.shields.io/badge/-Abrir%20PR-green?style=flat-square&logo=git)](https://github.com/Domisnnet/Live-Brain-Chat-Python/compare) |
 
 <h3>🐛 Encontrou um problema?</h3>
 
-Se algo não estiver funcionando como esperado, não hesite em abrir um chamado:
+Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 [![Issues Abertas](https://img.shields.io/github/issues/Domisnnet/Github-Stats-Gnr-Python?style=flat-square&color=red&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues)
 [![Report Bug](https://img.shields.io/badge/Reportar-Erro-critical?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues/new)
+
 
 ---
 
 <h2 id="faq">8. 🧠 Perguntas Frequentes</h2>
 
-<details> 
-<summary><strong>Por que a primeira abertura demora? ❓</strong></summary> 
-<p> 
+<details>
+<summary><strong>Por que a primeira abertura demora? ❓</strong></summary>
+<p>
   ⏳<strong>Resposta:</strong> A aplicação está no plano gratuito do Render, que dorme após um período sem uso. A primeira requisição acorda o serviço e pode levar cerca de 50 segundos.
-</p> 
+</p>
 </details>
 
-<details> 
-<summary><strong>Como funciona o WebSocket? ❓</strong></summary> 
-<p> 
+<details>
+<summary><strong>Como funciona o WebSocket? ❓</strong></summary>
+<p>
   🔌<strong>Resposta:</strong> O SocketIO mantém uma conexão persistente entre cliente e servidor. Quando um usuário envia mensagem, o servidor reenvia para todos os outros conectados em tempo real - Broadcast.
-</p> 
+</p>
 </details>
 
-<details> 
-<summary><strong>Posso usar este projeto como base? ❓</strong></summary> 
-<p> 
-  🤝<strong>Resposta:</strong> Com certeza! O projeto é <code>Open Source</code> sob <code>Licença MIT</code>. Sinta-se livre para clonar, estudar e adaptar. Só não se esqueça de dar os devidos Créditos ao Autor Original do projeto.
-</p> 
+<details>
+<summary><strong>As mensagens ficam salvas? ❓</strong></summary>
+<p>
+  💾<strong>Resposta:</strong> Não. O chat é em memória, sem banco de dados. As mensagens existem só enquanto os usuários estão conectados. Se o servidor reiniciar ou o Render dormir, o histórico é limpo.
+</p>
 </details>
+
+<details>
+<summary><strong>Posso usar este projeto como base? ❓</strong></summary>
+<p>
+  🤝<strong>Resposta:</strong> Com certeza! O projeto é <code>Open Source</code> sob <code>Licença 【entity-MIT¦canonical_name=MIT】</code>. Sinta-se livre para clonar, estudar e adaptar. Só não se esqueça de dar os devidos Créditos ao Autor Original do projeto.
+</p>
+</details>
+
 
 ---
 
@@ -206,11 +186,12 @@ Este projeto está licenciado sob a  &nbsp;![Licença MIT](https://img.shields.i
 
 <h2 id="perfil-do-github">12. 👨‍💻 Perfil do GitHub</h2>
 
+<h4>Para conhecer os meus projetos acesse meu Repositório no GitHub:</h4>
+
 <a href="https://github.com/Domisnnet"> 
   <img src="src/assets/images/DomisDev.png" width="90" alt="Acessar perfil GitHub"> 
 </a>
  
-
 <p align="center">
   <a href="#sobre-o-projeto">
     <img src=
