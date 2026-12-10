@@ -91,7 +91,7 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 <h4>Clonar o Repositório:</h4>
 
 ```bash
-git clone https://github.com/Domisnnet/Live-Brain-Chat-Python.git(https://github.com/Domisnnet/Live-Brain-Chat-Python.git)
+git clone https://github.com/Domisnnet/Live-Brain-Chat-Python.git
 ```
 
 <h4>Acessar a Pasta:</h4>
