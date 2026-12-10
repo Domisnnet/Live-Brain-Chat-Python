@@ -86,7 +86,7 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 
 ---
 
-<h2 id="instalacao">6. 🚀 Instalação e Configuração Local</h2><h4> Clonar o Repositório:</h4>
+<h2 id="instalacao">6. 🚀 Instalação e Configuração Local</h2>
 
 <h4>Clonar o Repositório:</h4>
 
