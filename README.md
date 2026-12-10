@@ -103,9 +103,9 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 | **04** | Servidor faz `send(mensagem, broadcast=True)` |
 | **05** | Todos os conectados recebem na hora, sem refresh |
 
-> Sem polling. Sem refresh. Sem banco. É conexão aberta + broadcast.
+> Sem Polling. Sem Refresh. Sem Banco. É conexão Aberta + `Broadcast.`
 
-<h3>Por que `eventlet` e não `threading`?</h3>
+<h3>Por que <code>eventlet</code> e não <code>threading</code> ❓</h3>
 
 > O `Flask-SocketIO` precisa de um servidor assíncrono em produção. O `eventlet` permite várias Conexões persistentes com 1 único **Worker** , sem travar uma esperando a outra. Com &nbsp;`threading`, o &nbsp;`WebSocket`  &nbsp; perde o tempo real no &nbsp;`Render.`
 
