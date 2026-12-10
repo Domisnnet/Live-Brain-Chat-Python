@@ -29,7 +29,7 @@
 
 ---
 
-<h2 id="tecnologias-utilizadas">2. ⚙ Tecnologias Utilizadas</h2>
+<h2 id="tecnologias-utilizadas">2. ⚙ Tecnologias Utilizadas:</h2>
 
 | Camada | Tecnologias | Descrição |
 | :----- | :---------- | :-------- |
@@ -40,9 +40,9 @@
 
 ---
 
-<h2 id="como-acessar">3. 🚀 Como Acessar</h2>
+<h2 id="como-acessar">3. 🚀 Como Acessar:</h2>
 
-Clique no botão abaixo para abrir o Live Brain Chat online:
+> Clique no botão abaixo para abrir o Live Brain Chat Online:
 
 <div align="left">
   <a href="https://live-brain-chat-python.onrender.com" target="_blank">
@@ -52,11 +52,11 @@ Clique no botão abaixo para abrir o Live Brain Chat online:
 
 ---
 
-<h2 id="funcionalidades">4. 🧩 Funcionalidades Principais</h2>
+<h2 id="funcionalidades">4. 🧩 Funcionalidades Principais:</h2>
 
 | Funcionalidade | Descrição |
 | :------------- | :-------- |
-| 💬 **Chat em Tempo Real** | Mensagens instantâneas via WebSocket (SocketIO) |
+| 💬 **Chat em Tempo Real** | Mensagens instantâneas via WebSocket - SocketIO |
 | 👤 **Avatar Dinâmico** | Inicial do nome do usuário gerada automaticamente |
 | 🎨 **Dark Theme Premium** | Interface escura com gradiente azul→verde |
 | ⏱ **Timestamp** | Horário de envio exibido em cada mensagem |
@@ -66,19 +66,19 @@ Clique no botão abaixo para abrir o Live Brain Chat online:
 
 ---
 
-<h2 id="destaques-tecnicos">5. 💻 Destaques Técnicos</h2>
+<h2 id="destaques-tecnicos">5. 💻 Destaques Técnicos:</h2>
 
-<h3> ⚡ WebSocket com Broadcast</h3>
+<h3> ⚡ WebSocket com Broadcast:</h3>
 
-O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via `send - mensagem, broadcast=True`. Isso permite que múltiplos usuários conversem simultaneamente sem polling.
+> O servidor Flask escuta o evento `message` e reenvia para todos os clientes conectados via `send - mensagem, broadcast=True`. Isso permite que múltiplos usuários conversem simultaneamente sem polling.
 
-<h3> 🔐 Segurança com .env</h3>
+<h3> 🔐 Segurança com .env:</h3>
 
-A `SECRET_KEY` é lida de variável de ambiente `python-dotenv`, jamais hardcoded. O `.gitignore` bloqueia o `.env` de ir para o repositório.
+> A `SECRET_KEY` é lida de variável de ambiente `python-dotenv`, jamais hardcoded. O `.gitignore` bloqueia o `.env` de ir para o repositório.
 
-<h3> 🚀 Deploy no Render com Eventlet</h3>
+<h3> 🚀 Deploy no Render com Eventlet:</h3>
 
-O deploy usa `gunicorn` com `eventlet` (necessário para SocketIO em produção) e Python travado em 3.11.0 via variável de ambiente.
+> O deploy usa `gunicorn` com `eventlet` (necessário para SocketIO em produção) e Python travado em 3.11.0 via variável de ambiente.
 
 ```bash
 gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
@@ -86,7 +86,7 @@ gunicorn --worker-class eventlet -w 1 src.app.main:app --bind 0.0.0.0:$PORT
 
 ---
 
-<h2 id="instalacao">6. 🚀 Instalação e Configuração Local</h2>
+<h2 id="instalacao">6. 🚀 Instalação e Configuração Local:</h2>
 
 <h4>Clonar o Repositório:</h4>
 
@@ -102,21 +102,21 @@ cd Live-Brain-Chat-Python
 
 ---
 
-<h2 id="como-contribuir">7. 🤝 Como Contribuir</h2>
+<h2 id="como-contribuir">7. 🤝 Como Contribuir:</h2>
 
-Deseja melhorar o design ou adicionar novas métricas? Siga o fluxo oficial:
+> Deseja melhorar o design ou adicionar novas métricas? Siga o Fluxo Oficial:
 
-| Fase | Ação | Link / Comando |
-| :--: | :--- | :---           |
+| Fase   | Ação     | Link / Comando |
+| :----: | :------- | :------------- |
 | **01** | **Fork** | [![Fork](https://img.shields.io/badge/-Fazer%20Fork-blue?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/fork) |
 | **02** | **Branch** | `git checkout -b feature/NovoGrafico`           |
 | **03** | **Commit** | `git commit -m 'feat: add gráfico de estrelas'` |
 | **04** | **Push** | `git push origin feature/NovoGrafico`             |
 | **05** | **PR** | [![Abrir PR](https://img.shields.io/badge/-Abrir%20PR-green?style=flat-square&logo=git)](https://github.com/Domisnnet/Live-Brain-Chat-Python/compare) |
 
-<h3>🐛 Encontrou um problema?</h3>
+<h3>🐛 Encontrou um problema ❓</h3>
 
-Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
+> Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 [![Issues Abertas](https://img.shields.io/github/issues/Domisnnet/Github-Stats-Gnr-Python?style=flat-square&color=red&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues)
 [![Report Bug](https://img.shields.io/badge/Reportar-Erro-critical?style=flat-square&logo=github)](https://github.com/Domisnnet/Live-Brain-Chat-Python/issues/new)
@@ -124,7 +124,7 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 ---
 
-<h2 id="faq">8. 🧠 Perguntas Frequentes</h2>
+<h2 id="faq">8. 🧠 Perguntas Frequentes:</h2>
 
 <details>
 <summary><strong>Por que a primeira abertura demora? ❓</strong></summary>
@@ -157,19 +157,20 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 ---
 
-<h2 id="codigo-fonte">9. 💻 Código Fonte</h2>
+<h2 id="codigo-fonte">9. 💻 Código Fonte:</h2>
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![SocketIO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io&logoColor=white)
 ![Repositório](https://img.shields.io/badge/Reposit%C3%B3rio-Domisnnet%2FLive--Brain--Chat--Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
+
 ---
 
-<h2 id="creditos">10. 📝 Créditos & Reconhecimentos</h2>
+<h2 id="creditos">10. 📝 Créditos & Reconhecimentos:</h2>
 
-| Atribuição     | Responsável / Recurso |	Descrição |
-| :------------: | :-------------------- | :--------- |
+| Atribuição     | Responsável / Recurso |	Descrição                                             |
+| :------------: | :-------------------- | :----------------------------------------------------- |
 | **Python Dev** |	**DomisDev**         | Backend Flask, frontend, integração SocketIO e deploy. |
 | **WebSockets** | **SocketIO**          | Comunicação bidirecional em tempo real.                |
 | **Hosting**    | **Render**            | Hospedagem da aplicação Flask.                         |
@@ -177,14 +178,14 @@ Se algo não estiver funcionando como esperado, não hesite em abrir um Chamado:
 
 ---
 
-<h2 id="licenca">11. 📄 Licença</h2>
+<h2 id="licenca">11. 📄 Licença:</h2>
 
 Este projeto está Licenciado sob a  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
 
 
 ---
 
-<h2 id="perfil-do-github">12. 👨‍💻 Perfil do GitHub</h2>
+<h2 id="perfil-do-github">12. 👨‍💻 Perfil do GitHub:</h2>
 
 <h4>Para conhecer os meus projetos acesse meu Repositório no GitHub:</h4>
 
